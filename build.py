@@ -359,6 +359,14 @@ sel = "".join(pub_html(p) for p in [p for p in PUBS if kind(p) == "journal"][:3]
 NPUB = {k: sum(1 for p in PUBS if kind(p) == k) for k in ("journal", "review", "proc", "ext")}
 META_DOI = "https://doi.org/10.1007/s11119-026-10447-1"
 
+def panel(kind_, status, title, text, href=None, cta=None):
+    """Dashboard-style card: header row (kind, status), title and text, optional footer link."""
+    head = f'<div class="chead"><span>{kind_}</span><span>{status}</span></div>'
+    body = f'<div class="cbody"><h3>{title}</h3><p>{text}</p></div>'
+    if href:
+        return f'<a class="card panel reveal" href="{href}">{head}{body}<div class="cfoot">{cta}</div></a>'
+    return f'<div class="card panel reveal">{head}{body}</div>'
+
 page("index.html", "Home",
  "Amrinder Jakhar is a Ph.D. candidate at the University of Georgia working on precision agriculture, remote sensing, machine learning and water quality.",
  f"""
@@ -376,11 +384,20 @@ page("index.html", "Home",
 </div></section>
 
 <div class="wrap"><ul class="stats" aria-label="At a glance">
- <li class="stat reveal"><b>{sum(kind(p) == "journal" for p in PUBS)}</b><span>peer-reviewed articles</span></li>
- <li class="stat reveal"><b>6</b><span>site-years of corn N trials</span></li>
- <li class="stat reveal"><b>3</b><span>sensing platforms compared</span></li>
- <li class="stat reveal"><b>12+</b><span>research and hackathon awards</span></li>
+ <li class="stat reveal"><b>{NPUB["journal"]}</b><span>peer-reviewed articles</span><em>+{NPUB["review"]} submitted or under review</em></li>
+ <li class="stat reveal"><b>6</b><span>site-years of corn N trials</span><em>Tifton, Midville, Watkinsville</em></li>
+ <li class="stat reveal"><b>3</b><span>sensing platforms compared</span><em>handheld, drone, satellite</em></li>
+ <li class="stat reveal"><b>12+</b><span>research and hackathon awards</span><em>incl. 1st, Bayer Graduate Hackathon</em></li>
 </ul></div>
+
+<section class="featured"><div class="wrap">
+ <div class="sec-head"><h2>Featured work</h2><a href="publications.html">All publications <span aria-hidden="true">&rarr;</span></a></div>
+ <div class="grid g3">
+  {panel("Paper", "2026", "Sensor-based variable-rate N in maize: a meta-analysis", "235 paired comparisons from 25 studies in nine countries. <i>Precision Agriculture</i>.", META_DOI, "Read the paper")}
+  {panel("Manuscript", "In revision", "Why proximal, UAV and satellite sensors disagree", "Canopy cover and soil background explain the gap in in-season N recommendations.", "research.html#theme-2", "See the research")}
+  {panel("Tool", "Public", "XGBoost teaching module", "An annotated, reproducible R lesson on gradient boosting with tidymodels.", XGB_REPO, "Open the lesson")}
+ </div>
+</div></section>
 
 <section><div class="wrap two">
  <div>
@@ -470,14 +487,14 @@ page("teaching.html", "Teaching & Mentoring", "Teaching, mentoring, open-source 
  ], "gallery g2") + f"""
 </div></section>
 <section class="alt"><div class="wrap">
- <h2>Code and tools</h2>
+ <div class="sec-head"><h2>Code and tools</h2></div>
  <div class="grid g3">
-  <div class="card reveal"><h3><a href="{XGB_REPO}">XGBoost teaching module</a></h3><p>Annotated, reproducible R lesson on gradient boosting with tidymodels (2025).</p></div>
-  <div class="card reveal"><h3>PGRx dashboard</h3><p>Co-developer of a cotton plant growth regulator recommender; manuscript under review.</p></div>
-  <div class="card reveal"><h3>Cotton variety selector</h3><p>Co-developer of a dashboard that helps choose cotton varieties from Georgia variety trial results (2025).</p></div>
-  <div class="card reveal"><h3>NxS Advisor</h3><p>Nitrogen-by-sulfur decision tool built with Team Georgia, 2nd place at the NxS Hackathon, 2026 Nitrogen Use Efficiency Workshop. Prototype, not yet public.</p></div>
-  <div class="card reveal"><h3>Optical-sensor N algorithm library</h3><p>Reproducible R implementations of published in-season N algorithms (in progress).</p></div>
-  <div class="card reveal"><h3>Outreach</h3><p>Field-day sensor demos for about 100 growers, consultants, students and faculty, and drone and data science sessions for school students.</p></div>
+  {panel("Lesson", "Public", "XGBoost teaching module", "Annotated, reproducible R lesson on gradient boosting with tidymodels (2025).", XGB_REPO, "Open the code")}
+  {panel("Dashboard", "Under review", "PGRx dashboard", "Co-developer of a cotton plant growth regulator recommender; manuscript under review.")}
+  {panel("Dashboard", "2025", "Cotton variety selector", "Co-developer of a dashboard that helps choose cotton varieties from Georgia variety trial results.")}
+  {panel("Decision tool", "Prototype", "NxS Advisor", "Nitrogen-by-sulfur decision tool built with Team Georgia, 2nd place at the NxS Hackathon, 2026 Nitrogen Use Efficiency Workshop. Not yet public.")}
+  {panel("R library", "In progress", "Optical-sensor N algorithm library", "Reproducible R implementations of published in-season N algorithms.")}
+  {panel("Outreach", "", "Field days and school sessions", "Field-day sensor demos for about 100 growers, consultants, students and faculty, and drone and data science sessions for school students.")}
  </div>
 </div></section>""")
 
