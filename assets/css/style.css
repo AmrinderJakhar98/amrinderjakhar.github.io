@@ -77,6 +77,8 @@ p{margin:0 0 1em}
 .mail{margin:18px 0 0;color:#cdd0d4}
 /* hero: eyebrow and email use a lighter step of the accent so they stay legible over the photo */
 .hero .eyebrow,.hero .mail a{color:#f2a882}
+/* faint dark halo so the small eyebrow line stays legible over the brighter parts of the photo */
+.hero .eyebrow{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.55)}
 .hero .mail a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .mail a,.phead a{color:var(--leaf)}
 .portrait{justify-self:center;width:min(320px,100%);aspect-ratio:1;border-radius:50%;padding:0;
