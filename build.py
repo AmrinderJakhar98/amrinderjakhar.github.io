@@ -128,6 +128,7 @@ def page(fn, title, desc, body):
 <nav class="social" aria-label="Profiles">{social}</nav>
 </div></footer>
 <script src="{P}assets/js/site.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "6ed43d34957a49fcb90ec8e43f7db523"}}'></script>
 </body>
 </html>
 """
