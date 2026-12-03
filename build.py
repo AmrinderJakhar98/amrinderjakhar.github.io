@@ -75,7 +75,7 @@ WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "na
 LD = {"index.html": ld(WEBSITE, {"@type": "ProfilePage", "@id": SITE + "/#profile", "url": SITE + "/",
                                  "isPartOf": {"@id": SITE + "/#website"}, "mainEntity": PERSON})}
 
-OG_ALT = "Amrinder Jakhar, precision agriculture and data science. AJ monogram on a dark background."
+OG_ALT = "Amrinder Jakhar flying a research drone over a tall corn field. Precision Agriculture and Data Science."
 
 CUR = ' aria-current="page"'
 def page(fn, title, desc, body):
@@ -91,11 +91,11 @@ def page(fn, title, desc, body):
     else:
         og_type = ('<meta property="og:type" content="profile"><meta property="profile:first_name" content="Amrinder">'
                    '<meta property="profile:last_name" content="Jakhar">') if fn == "index.html" else '<meta property="og:type" content="website">'
-        img = SITE + "/assets/icons/social-preview.png"
+        img = SITE + "/assets/icons/social-preview-drone.jpg"
         seo = f"""<link rel="canonical" href="{canon}">
 {og_type}<meta property="og:site_name" content="Amrinder Jakhar"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{t_e}"><meta property="og:description" content="{d_e}"><meta property="og:url" content="{canon}">
-<meta property="og:image" content="{img}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}">
+<meta property="og:image" content="{img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t_e}"><meta name="twitter:description" content="{d_e}"><meta name="twitter:image" content="{img}"><meta name="twitter:image:alt" content="{alt}">"""
     html = f"""<!doctype html>
 <html lang="en">
